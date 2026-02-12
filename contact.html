@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | ServicePortal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="portal-body">
+    <nav class="navbar">
+        <div class="logo">ServicePortal</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><button onclick="logout()" class="logout-btn">Log Out</button></li>
+        </ul>
+    </nav>
+
+    <div class="login-box-wrapper">
+        <div class="login-card" style="max-width: 500px; text-align: center;">
+            <div class="card-header">Contact Information</div>
+            <div class="card-body">
+                <div style="margin-bottom: 25px;">
+                    <i class="fa fa-envelope-open-text fa-3x" style="color: #00d2ff; margin-bottom: 15px;"></i>
+                    <h3>Official Email</h3>
+                    <p style="color: #94a3b8;">support@serviceportal.com</p>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+                
+                <div style="background: rgba(0, 210, 255, 0.1); padding: 20px; border-radius: 10px;">
+                    <h4 style="color: #00d2ff;">Your Case Reference Number</h4>
+                    <h2 id="caseNumber" style="letter-spacing: 2px; margin-top: 10px;">#SRV-0000</h2>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 5px;">Please quote this number for future correspondence.</p>
+                </div>
+                
+                <button onclick="window.location.href='index.html'" class="btn-login" style="margin-top: 25px;">Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ऑटोमॅटिक रँडम केस नंबर जनरेट करणे
+        function generateCaseID() {
+            const id = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('caseNumber').innerText = "#SRV-" + id;
+        }
+        window.onload = generateCaseID;
+    </script>
+</body>
+</html>

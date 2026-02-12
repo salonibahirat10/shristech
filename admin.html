@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Inquiries</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="portal-body">
+
+    <div class="portal-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa fa-user-shield fa-2x" style="color: #00d2ff;"></i>
+                <h3 style="margin-top:10px;">ADMIN PANEL</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><i class="fa fa-envelope-open-text"></i> All Inquiries</li>
+                    <li onclick="window.location.href='index.html'"><i class="fa fa-eye"></i> View Website</li>
+                    <li onclick="logout()" style="color: #ff4d4d;"><i class="fa fa-sign-out-alt"></i> Log Out</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <header class="top-bar">
+                <h2><i class="fa fa-tachometer-alt"></i> Management Dashboard</h2>
+                <div class="admin-profile">
+                    <span>Welcome, Saloni</span>
+                    <i class="fa fa-user-circle fa-lg"></i>
+                </div>
+            </header>
+
+            <div class="dashboard-stats" style="display: flex; gap: 20px; padding: 30px 40px;">
+                <div class="stat-card" style="flex: 1; background: var(--card-bg); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                    <h4 style="color: #94a3b8; font-size: 0.9rem;">Total Inquiries</h4>
+                    <p id="totalCount" style="font-size: 2rem; font-weight: bold; color: #00d2ff;">0</p>
+                </div>
+                <div class="stat-card" style="flex: 1; background: var(--card-bg); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                    <h4 style="color: #94a3b8; font-size: 0.9rem;">Status</h4>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: #22c55e;">Live</p>
+                </div>
+            </div>
+
+            <div class="inquiry-container" style="padding: 0 40px 40px 40px;">
+                <div class="login-card" style="max-width: 100%; border-radius: 15px;">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 25px;">
+                        <span>Customer Inquiries List</span>
+                        <button onclick="clearInquiries()" class="btn-cancel" style="padding: 5px 15px; font-size: 0.8rem; background: #ef4444;">Clear All</button>
+                    </div>
+                    
+                    <div class="card-body" style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.1); color: #00d2ff;">
+                                    <th style="padding: 15px;">Name</th>
+                                    <th style="padding: 15px;">Email</th>
+                                    <th style="padding: 15px;">Subject</th>
+                                    <th style="padding: 15px;">Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiryList" style="color: #e2e8f0;">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // फक्त या पेजसाठी लागणारे जास्तीचे फंक्शन
+        function clearInquiries() {
+            if(confirm("Are you sure you want to delete all inquiries?")) {
+                localStorage.removeItem('inquiries');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Portal | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" style="font-size: 1.5rem; font-weight: bold; color: #00d2ff;">ServicePortal</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button onclick="logout()" class="logout-btn">Log Out</button></li>
+        </ul>
+    </nav>
+
+    <div style="text-align:center; padding: 100px 20px; background: radial-gradient(circle, rgba(0, 210, 255, 0.05), transparent);">
+        <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Premium Solutions</h1>
+        <p style="color: #94a3b8; font-size: 1.2rem;">Expert services tailored for your business growth.</p>
+    </div>
+
+    <section id="services" class="services-grid">
+        <div class="service-card"><i class="fa fa-rocket fa-3x" style="color:#00d2ff; margin-bottom:20px;"></i><h3>Fast Delivery</h3><p>Get your solutions in record time.</p></div>
+        <div class="service-card"><i class="fa fa-shield-alt fa-3x" style="color:#00d2ff; margin-bottom:20px;"></i><h3>Secure Data</h3><p>Your information is encrypted and safe.</p></div>
+        <div class="service-card"><i class="fa fa-headset fa-3x" style="color:#00d2ff; margin-bottom:20px;"></i><h3>24/7 Support</h3><p>We are here for you anytime.</p></div>
+    </section>
+
+    <div class="login-box-wrapper">
+        <div class="login-card" style="max-width: 600px;">
+            <div class="card-header">Drop an Inquiry</div>
+            <form id="inquiryForm" style="padding:20px;">
+                <input type="text" id="name" placeholder="Your Name" style="margin-bottom:15px;" required>
+                <input type="email" id="email" placeholder="Your Email" style="margin-bottom:15px;" required>
+                <textarea id="message" rows="4" placeholder="How can we help?" style="margin-bottom:15px;" required></textarea>
+                <button type="submit" class="btn-login">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

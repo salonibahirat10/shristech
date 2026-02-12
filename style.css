@@ -1,0 +1,136 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg-dark: #0f172a; /* Deep Dark Blue-Black */
+    --card-bg: rgba(255, 255, 255, 0.05); /* Glass Effect */
+    --primary-teal: #00d2ff;
+    --primary-blue: #3a7bd5;
+    --text-white: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+/* Global Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* Sidebar Styling (Login & Admin) */
+.portal-container { display: flex; height: 100vh; }
+.sidebar {
+    width: 260px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header { padding: 30px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-nav { list-style: none; margin-top: 20px; }
+.sidebar-nav li {
+    padding: 15px 25px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.sidebar-nav li.active, .sidebar-nav li:hover {
+    color: var(--primary-teal);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Content Area */
+.content-area {
+    flex-grow: 1;
+    background: radial-gradient(circle at top right, rgba(0, 210, 255, 0.05), transparent);
+    overflow-y: auto;
+}
+
+.top-bar {
+    padding: 20px 40px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Professional Glass Cards */
+.login-box-wrapper { display: flex; justify-content: center; align-items: center; padding: 50px; }
+.login-card {
+    width: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.card-header { 
+    background: rgba(255,255,255,0.03);
+    padding: 20px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--primary-teal);
+}
+
+.card-body { padding: 30px; }
+
+/* Forms & Inputs */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; }
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+input:focus { border-color: var(--primary-teal); outline: none; background: rgba(255,255,255,0.1); }
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-login:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); }
+
+/* Table Styles (Admin Dashboard) */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th { color: var(--primary-teal); text-align: left; padding: 15px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #e2e8f0; }
+tr:hover { background: rgba(255,255,255,0.02); }
+
+/* Navbar (index.html) */
+.navbar { display: flex; justify-content: space-between; padding: 20px 8%; background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); }
+.nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+.nav-links a { color: var(--text-white); text-decoration: none; font-size: 0.95rem; }
+.logout-btn { background: #ef4444; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; }
+
+/* Service Cards (index.html) */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 50px 8%; }
+.service-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+.service-card:hover { transform: translateY(-10px); border-color: var(--primary-teal); }
